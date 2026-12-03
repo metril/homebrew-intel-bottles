@@ -1,9 +1,9 @@
 class OpensslAT4 < Formula
   desc "Cryptography and SSL/TLS Toolkit"
   homepage "https://openssl-library.org"
-  url "https://github.com/openssl/openssl/releases/download/openssl-4.1.0/openssl-4.1.0.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/openssl-4.1.0.tar.gz"
-  sha256 "50c17baf54cb008f6ce42d50deb4b28050a1aad711636cabd4b241c7e90cc2fd"
+  url "https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/openssl-4.1.1.tar.gz"
+  sha256 "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -13,8 +13,8 @@ class OpensslAT4 < Formula
   end
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/openssl-4-4.1.0"
-    sha256 sequoia: "9d63a8eda64b9145b04db55b305bf2c806b892fcb468bc9519dc24dc3f41c7fc"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/openssl-4-4.1.1"
+    sha256 sequoia: "0a0150ae2f4830369499bd590ae3e0cf738347af46109f11386be8060dc82dbb"
   end
 
   depends_on "metril/intel-bottles/ca-certificates" => :no_linkage
