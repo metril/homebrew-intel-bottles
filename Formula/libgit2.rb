@@ -4,7 +4,7 @@ class Libgit2 < Formula
   url "https://github.com/libgit2/libgit2/archive/refs/tags/v1.9.7.tar.gz"
   sha256 "1a4fbe7589e814777ae76b64734ad80f4ecad22cd33a22682a2aaea4ae5375e7"
   license "GPL-2.0-only" => { with: "GCC-exception-2.0" }
-  revision 2
+  revision 3
   compatibility_version 1
   head "https://github.com/libgit2/libgit2.git", branch: "main"
 
@@ -14,8 +14,8 @@ class Libgit2 < Formula
   end
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/libgit2-1.9.7_2"
-    sha256 cellar: :any, sequoia: "ae89d497de84d30ea10b41f01becc55f4dab2e6506bd49f76707bb0b58cb7064"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/libgit2-1.9.7_3"
+    sha256 cellar: :any, sequoia: "b2a078fbe2f956e96a00336287bbd1cb2a598aef80119867cdf00337066e94a0"
   end
 
   depends_on "metril/intel-bottles/cmake" => :build
