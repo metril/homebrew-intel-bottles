@@ -1,8 +1,8 @@
 class CaCertificates < Formula
   desc "Mozilla CA certificate store"
   homepage "https://curl.se/docs/caextract.html"
-  url "https://curl.se/ca/cacert-2026-11-05.pem"
-  sha256 "427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285"
+  url "https://curl.se/ca/cacert-2026-12-03.pem"
+  sha256 "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12"
   license "MPL-2.0"
   compatibility_version 1
 
@@ -12,8 +12,8 @@ class CaCertificates < Formula
   end
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/ca-certificates-2026-11-05"
-    sha256 cellar: :any_skip_relocation, sequoia: "c16dd1b58e68c1285483197590cb626aa11d607ccf27c33e9529cb106a788b32"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/ca-certificates-2026-12-03"
+    sha256 cellar: :any_skip_relocation, sequoia: "90895789581c919bddee04354d19330e477eb6b5cf9fd8667fb71cab8699c76e"
   end
 
   deny_network_access!

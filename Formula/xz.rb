@@ -1,10 +1,10 @@
 class Xz < Formula
   desc "General-purpose data compression with high compression ratio"
   homepage "https://tukaani.org/xz/"
-  url "https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.gz"
-  mirror "https://downloads.sourceforge.net/project/lzmautils/xz-5.8.4.tar.gz"
-  mirror "http://downloads.sourceforge.net/project/lzmautils/xz-5.8.4.tar.gz"
-  sha256 "0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9"
+  url "https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.gz"
+  mirror "https://downloads.sourceforge.net/project/lzmautils/xz-5.8.5.tar.gz"
+  mirror "http://downloads.sourceforge.net/project/lzmautils/xz-5.8.5.tar.gz"
+  sha256 "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789"
   license all_of: [
     "0BSD",
     "GPL-2.0-or-later",
@@ -13,8 +13,8 @@ class Xz < Formula
   compatibility_version 1
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/xz-5.8.4"
-    sha256 cellar: :any, sequoia: "c33bd062aee76a6b1af61e1ebfc65e82c4790d04d43485af9ac7659109cf7a01"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/xz-5.8.5"
+    sha256 cellar: :any, sequoia: "5b11d3dc48c3f01840547beda1ea707772d90d4f56788836dd1b217a441e5824"
   end
 
   deny_network_access!

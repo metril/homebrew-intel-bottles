@@ -1,14 +1,14 @@
 class Llhttp < Formula
   desc "Port of http_parser to llparse"
   homepage "https://llhttp.org/"
-  url "https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.4.4.tar.gz"
-  sha256 "5600adb1498f82a9c719b8eb19310021737388e0d92362a6d47be532710d3c96"
+  url "https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.5.0.tar.gz"
+  sha256 "956d68fbe263eecd774aadc4e8880fdb380526f712745ab4ee1402d251a3b362"
   license "MIT"
-  compatibility_version 2
+  compatibility_version 3
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/llhttp-9.4.4"
-    sha256 cellar: :any, sequoia: "65597687dcbe178ee917f3ce8bb00a370119b876d43ddd0bf7cb3b7fc909b1de"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/llhttp-9.5.0"
+    sha256 cellar: :any, sequoia: "20fa1ca5e7e3d6ba4897d68d8cc977762c58d1368ae699a6343cd47fa6c09f2e"
   end
 
   depends_on "metril/intel-bottles/cmake" => :build
