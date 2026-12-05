@@ -17,7 +17,7 @@ class Sqlite < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/sqlite-3.54.1"
-    sha256 cellar: :any, sequoia: "fdfe21e108bb80b3d81fabf8f657dd9f9786285deabe7486276ed915120e1820"
+    sha256 cellar: :any, sequoia: "210d4637bf790eb5ec2ca3d8b7b0c3e80bd9d1ac81563a8d67242b07455a3adf"
   end
 
   keg_only :provided_by_macos
@@ -31,6 +31,9 @@ class Sqlite < Formula
   deny_network_access!
 
   def install
+    # Remove unused zlib linkage from libsqlite
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac?
+
     # Default value of MAX_VARIABLE_NUMBER is 999 which is too low for many
     # applications. Set to 250000 (Same value used in Debian and Ubuntu).
     ENV.append "CPPFLAGS", %w[
@@ -51,6 +54,7 @@ class Sqlite < Formula
     ].join(" ")
 
     args = [
+      "--disable-static-shell",
       "--enable-readline",
       "--disable-editline",
       "--enable-session",
