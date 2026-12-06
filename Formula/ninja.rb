@@ -14,7 +14,7 @@ class Ninja < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/ninja-1.13.2"
-    sha256 cellar: :any_skip_relocation, sequoia: "2dfbe36856a747762e626a65a6a337f4efaf1c67a42c49a9e5c9293d76609e80"
+    sha256 cellar: :any_skip_relocation, sequoia: "80c4aeb1e2c9a3a6c5349dde67d89a8c6c6413298040c0dcdecc0d3955c653a1"
   end
 
   uses_from_macos "python" => [:build, :test]
@@ -43,7 +43,9 @@ class Ninja < Formula
     NINJA
     system bin/"ninja", "-t", "targets"
     port = free_port
-    spawn bin/"ninja", "-t", "browse", "--port=#{port}", "--hostname=127.0.0.1", "--no-browser", "foo.o"
-    assert_match "foo.c", shell_output("curl --silent --retry 5 --retry-connrefused http://127.0.0.1:#{port}?foo.o")
+    with_test_process(bin/"ninja", "-t", "browse", "--port=#{port}", "--hostname=127.0.0.1",
+                      "--no-browser", "foo.o") do
+      assert_match "foo.c", shell_output("curl --silent --retry 5 --retry-connrefused http://127.0.0.1:#{port}?foo.o")
+    end
   end
 end
