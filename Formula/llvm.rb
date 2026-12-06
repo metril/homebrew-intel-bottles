@@ -2,6 +2,7 @@ class Llvm < Formula
   desc "Next-gen compiler infrastructure"
   homepage "https://llvm.org/"
   license "Apache-2.0" => { with: "LLVM-exception" }
+  revision 1
   compatibility_version 2
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
@@ -23,8 +24,8 @@ class Llvm < Formula
   end
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/llvm-23.1.7"
-    sha256 cellar: :any, sequoia: "df2c6f4e1e7ab7b0785dccd564c09a06e22004f114cbc8b9dcfb50139899f53b"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/llvm-23.1.7_1"
+    sha256 cellar: :any, sequoia: "e3f7682e08b063e054a310c25cb3c98000ec46efee56be7b2ef26614843d9bde"
   end
 
   keg_only :provided_by_macos
