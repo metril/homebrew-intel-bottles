@@ -1,14 +1,14 @@
 class Starship < Formula
   desc "Cross-shell prompt for astronauts"
   homepage "https://starship.rs/"
-  url "https://github.com/starship/starship/archive/refs/tags/v1.27.0.tar.gz"
-  sha256 "f1887ffa88a7ba437d2932501794047e28d03387996f7d1c364631c053cffc44"
+  url "https://github.com/starship/starship/archive/refs/tags/v1.28.0.tar.gz"
+  sha256 "e9446b85b4cccba158637bbd2b1106d80a85b129f5f3b86605993963174271be"
   license "ISC"
   head "https://github.com/starship/starship.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/starship-1.27.0"
-    sha256 cellar: :any_skip_relocation, sequoia: "c31ede41807421730524b2e2e1e15384ad88bd79a6c09030ccb703d92c53dde8"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/starship-1.28.0"
+    sha256 cellar: :any_skip_relocation, sequoia: "5f0479a8f5341a4a29f23a649812c6fa3637d97757d00996540b2cbdb9ee4da3"
   end
 
   depends_on "metril/intel-bottles/cmake" => :build
