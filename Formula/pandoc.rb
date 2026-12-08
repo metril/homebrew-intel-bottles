@@ -9,7 +9,7 @@ class Pandoc < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/pandoc-3.14"
-    sha256 cellar: :any, sequoia: "3710f86c072b8736a429377aca70de91381b81aefdaeadc40d6603a9123a4ee2"
+    sha256 cellar: :any, sequoia: "503ee49c2b5542a2a1720e82f75b5992d221b3b97ffd76392dec2741fca8e9d9"
   end
 
   depends_on "metril/intel-bottles/cabal-install" => :build
@@ -23,14 +23,17 @@ class Pandoc < Formula
     depends_on "zlib-ng-compat"
   end
 
-  allow_network_access! :build
+  deny_network_access!
+
+  def fetch
+    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
+    system "cabal", "v2-configure", "--allow-newer=base,containers,template-haskell", "--constraint=pandoc +http"
+    system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args, "pandoc-cli"
+  end
 
   def install
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell", "--constraint=pandoc +http"]
-
-    system "cabal", "v2-update"
-    system "cabal", "v2-install", *args, *std_cabal_v2_args, "pandoc-cli"
+    system "cabal", "v2-install", *std_cabal_v2_args, "pandoc-cli"
     generate_completions_from_executable(bin/"pandoc", "--bash-completion",
                                          shells: [:bash], shell_parameter_format: :none)
     man1.install "pandoc-cli/man/pandoc.1"
