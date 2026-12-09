@@ -1,8 +1,8 @@
 class Chezmoi < Formula
   desc "Manage your dotfiles across multiple diverse machines, securely"
   homepage "https://chezmoi.io/"
-  url "https://github.com/twpayne/chezmoi/releases/download/v2.74.2/chezmoi-2.74.2.tar.gz"
-  sha256 "93aecfec5f1d55081ed4507f531db7de5a18738d6cb368b8cce827a37af18256"
+  url "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi-2.75.0.tar.gz"
+  sha256 "3ff7118bb99753186d2c56d30eb2dbdf23698f8c688f66bb53f57b708b2d89a2"
   license "MIT"
   head "https://github.com/twpayne/chezmoi.git", branch: "master"
 
@@ -14,8 +14,8 @@ class Chezmoi < Formula
   end
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/chezmoi-2.74.2"
-    sha256 cellar: :any_skip_relocation, sequoia: "d0b24deb43f215bc7ea24ce36450aaa09cec7c2ac194e075db49fb1be2ac6ffa"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/chezmoi-2.75.0"
+    sha256 cellar: :any_skip_relocation, sequoia: "e67087d265767a029235144aae6868845e56b0e3c1f43e6baf28b2529684a811"
   end
 
   depends_on "metril/intel-bottles/go" => :build
