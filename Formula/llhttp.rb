@@ -8,10 +8,12 @@ class Llhttp < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/llhttp-9.5.0"
-    sha256 cellar: :any, sequoia: "20fa1ca5e7e3d6ba4897d68d8cc977762c58d1368ae699a6343cd47fa6c09f2e"
+    sha256 cellar: :any, sequoia: "75b7c23bc9397d4a5f4cec97bd41a6b5452baa60362da2b7f2986fc7b41cde44"
   end
 
   depends_on "metril/intel-bottles/cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

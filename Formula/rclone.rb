@@ -1,15 +1,15 @@
 class Rclone < Formula
   desc "Rsync for cloud storage"
   homepage "https://rclone.org/"
-  url "https://github.com/rclone/rclone/archive/refs/tags/v1.76.0.tar.gz"
-  sha256 "8cb7e5d576fe9a3aef8b1a0785e2ffc6c1953f8ed109f42000b0b86718f6628b"
+  url "https://github.com/rclone/rclone/archive/refs/tags/v1.76.1.tar.gz"
+  sha256 "5fc4291ed3323bf39ea073b030b02afecf0b016d9e465b66d59f03781877cdaf"
   license "MIT"
   compatibility_version 1
   head "https://github.com/rclone/rclone.git", branch: "master"
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/rclone-1.76.0"
-    sha256 cellar: :any_skip_relocation, sequoia: "166886188f749f0dd8e32fd0f62256bfc9145a995c40a9ea59a7c2a34234c0bd"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/rclone-1.76.1"
+    sha256 cellar: :any_skip_relocation, sequoia: "b481d888a4913ff47cbf534ba22c9e8c9fec939cdb3aa0e3f3ea2d87c1860f60"
   end
 
   depends_on "metril/intel-bottles/go" => :build
