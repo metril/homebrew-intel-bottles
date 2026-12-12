@@ -9,7 +9,7 @@ class Automake < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/automake-1.20"
-    sha256 cellar: :any_skip_relocation, sequoia: "6e19c3694a6ef1c4adab02068ac720a2a4fba3e7c24f22bdbe23d9e64528cb3c"
+    sha256 cellar: :any_skip_relocation, sequoia: "2a2c7125d59ed67cf69582f43bad03313f12939e17b6fb9a182e2aee2b483f7b"
   end
 
   depends_on "metril/intel-bottles/autoconf"
@@ -17,7 +17,10 @@ class Automake < Formula
   deny_network_access!
 
   def install
-    ENV["PERL"] = "/usr/bin/perl" if OS.mac?
+    # Use a versioned perl so the shebang is relocated to `@@HOMEBREW_PERL@@`
+    # like on Linux, and match Linux's configure shell, for an `:all` bottle.
+    ENV["PERL"] = "/usr/bin/perl#{MacOS.preferred_perl_version}" if OS.mac?
+    ENV["CONFIG_SHELL"] = "/bin/bash"
 
     # We specify `HOMEBREW_PREFIX` so that aclocal is compiled with the
     # correct system value for acdir (`HOMEBREW_PREFIX/share/aclocal`)

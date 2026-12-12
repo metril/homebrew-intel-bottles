@@ -8,11 +8,13 @@ class SwitchaudioOsx < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/switchaudio-osx-1.2.2"
-    sha256 cellar: :any_skip_relocation, sequoia: "55e70b635873e2cd68132a0f7fa8f1a9c2f30f83067aa41b38c9162f50d8e79d"
+    sha256 cellar: :any_skip_relocation, sequoia: "6578b805ba3a52728fe729fbb2f23366be982cb96f25a81a71e00fe1cee3f094"
   end
 
   depends_on xcode: :build
   depends_on :macos
+
+  deny_network_access!
 
   def install
     xcodebuild "-project", "AudioSwitcher.xcodeproj",
