@@ -1,10 +1,9 @@
 class Libgit2 < Formula
   desc "C library of Git core methods that is re-entrant and linkable"
   homepage "https://libgit2.org/"
-  url "https://github.com/libgit2/libgit2/archive/refs/tags/v1.9.7.tar.gz"
-  sha256 "1a4fbe7589e814777ae76b64734ad80f4ecad22cd33a22682a2aaea4ae5375e7"
+  url "https://github.com/libgit2/libgit2/archive/refs/tags/v1.9.8.tar.gz"
+  sha256 "392a850a06ae1810364c0bbdf0c7c25c969a0b9191455a44c256b8c65d4fa4ff"
   license "GPL-2.0-only" => { with: "GCC-exception-2.0" }
-  revision 3
   compatibility_version 1
   head "https://github.com/libgit2/libgit2.git", branch: "main"
 
@@ -14,8 +13,8 @@ class Libgit2 < Formula
   end
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/libgit2-1.9.7_3"
-    sha256 cellar: :any, sequoia: "b2a078fbe2f956e96a00336287bbd1cb2a598aef80119867cdf00337066e94a0"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/libgit2-1.9.8"
+    sha256 cellar: :any, sequoia: "068c1bc930d5e1089edb0d426d13e7d0dfe731eaa0742732464a2b5cda3b56f2"
   end
 
   depends_on "metril/intel-bottles/cmake" => :build
