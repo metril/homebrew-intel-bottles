@@ -1,14 +1,14 @@
 class Cloudflared < Formula
   desc "Cloudflare Tunnel client (formerly Argo Tunnel)"
   homepage "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/"
-  url "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.12.1.tar.gz"
-  sha256 "dfe0d9e3d3f7bdd497109f6238db745246f11ddd07366fb780438d79fd62ae1e"
+  url "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.12.2.tar.gz"
+  sha256 "e3d378cd68010c3f911b9ca33b3b3ea434de21ad5b0863ed5ceecaa311247a4a"
   license "Apache-2.0"
   head "https://github.com/cloudflare/cloudflared.git", branch: "master"
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/cloudflared-2026.12.1"
-    sha256 cellar: :any_skip_relocation, sequoia: "957ef7f75c2a2c2a5c8070ca1138b19fe660e34cab1112cd5a666a47617b1de0"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/cloudflared-2026.12.2"
+    sha256 cellar: :any_skip_relocation, sequoia: "8f2a4efaa2c7475f2b23e4d8486dbd98fbd3a50dbe9bef7584948ffae6c0a1a1"
   end
 
   depends_on "metril/intel-bottles/go" => :build
