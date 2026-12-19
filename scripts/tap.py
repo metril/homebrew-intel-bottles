@@ -215,7 +215,7 @@ def ensure_installed_deps(name, mirrored):
             run("brew", "uninstall", "--ignore-dependencies", "--force", d, check=False)
             if d.startswith("openssl"):
                 unlink_openssl(d)
-            run("brew", "install", f"{TAP}/{d}")
+            run("brew", "install", "--overwrite", f"{TAP}/{d}")
         elif cur and d not in outdated:
             continue
         else:
@@ -224,8 +224,8 @@ def ensure_installed_deps(name, mirrored):
                 run("brew", "uninstall", "--ignore-dependencies", "--force", d, check=False)
             if d.startswith("openssl"):
                 unlink_openssl(d)
-            if run("brew", "install", d, check=False) != 0:
-                run("brew", "install", "--build-from-source", d)
+            if run("brew", "install", "--overwrite", d, check=False) != 0:
+                run("brew", "install", "--overwrite", "--build-from-source", d)
 
 
 ALIASES = {"pkg-config": "pkgconf"}  # homebrew-core aliases whose opt/ links Homebrew shims expect
