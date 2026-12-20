@@ -17,7 +17,7 @@ class Ghc < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/ghc-9.14.1"
-    sha256 cellar: :any, sequoia: "fe68158a22bf41790a8767f3f5d6fb0815698c8b2e29d699086a506046dc7abd"
+    sha256 cellar: :any, sequoia: "a10dd46a5e03de4592bc0588d747fe61c21b7a2038a2e70043e00f9adabe9673"
   end
 
   depends_on "metril/intel-bottles/autoconf" => :build
@@ -129,10 +129,11 @@ class Ghc < Formula
     end
 
     system "./configure", "--prefix=#{prefix}", "--disable-numa", "--with-system-libffi", *args
+    # Skip profiled libraries: they are over half of the installed size and only used to profile Haskell programs
     hadrian_args = %W[
       -j#{ENV.make_jobs}
       --prefix=#{prefix}
-      --flavour=release
+      --flavour=release+no_profiled_libs
       --docs=no-haddocks
       --docs=no-sphinx-html
       --docs=no-sphinx-pdfs
