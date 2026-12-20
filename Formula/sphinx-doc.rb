@@ -11,7 +11,7 @@ class SphinxDoc < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/sphinx-doc-9.2.0"
-    sha256 cellar: :any_skip_relocation, sequoia: "4980767f594d36b8469e9a08637521ec0de390bbe46e616a7702eb1a55ffeb45"
+    sha256 cellar: :any_skip_relocation, sequoia: "f2d044121ea6af3514605f76eecd543e3e1a9050c02e8ae6ada008e2c5fab2ba"
   end
 
   depends_on "metril/intel-bottles/certifi"
@@ -124,6 +124,8 @@ class SphinxDoc < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

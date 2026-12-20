@@ -25,7 +25,7 @@ class Llvm < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/llvm-23.1.7_1"
-    sha256 cellar: :any, sequoia: "e3f7682e08b063e054a310c25cb3c98000ec46efee56be7b2ef26614843d9bde"
+    sha256 cellar: :any, sequoia: "a2cf8c28c9540c9ae28e7d2f3046950e1e13dcf88aa128ec95d4f8f2709149ec"
   end
 
   keg_only :provided_by_macos
@@ -453,7 +453,8 @@ class Llvm < Formula
           file_type = Utils.safe_popen_read("file", "--brief", bc_file)
           next false unless file_type.match?(/^LLVM (IR )?bitcode/)
 
-          system bin/"clang", "-fno-lto", "-Wno-unused-command-line-argument",
+          # Clang defaults to `-O0`, so match the optimisation level of the LTO build.
+          system bin/"clang", "-O3", "-fno-lto", "-Wno-unused-command-line-argument",
                               "-x", "ir", bc_file, "-c", "-o", bc_file
           true
         end

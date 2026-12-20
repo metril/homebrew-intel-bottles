@@ -10,10 +10,12 @@ class Scons < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/scons-4.11.1"
-    sha256 cellar: :any_skip_relocation, sequoia: "70acb755949bd161e2219a97f286d189c09fa4c56e321561af8a0004bde896cd"
+    sha256 cellar: :any_skip_relocation, sequoia: "0270e9ded9c046037e4913c938fc27f3fac5ec152b1957b0766100cafda793d9"
   end
 
   depends_on "metril/intel-bottles/python@3.15"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

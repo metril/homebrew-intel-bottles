@@ -9,7 +9,7 @@ class Subversion < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/subversion-1.15.0"
-    sha256 sequoia: "015086f88a4eaa8aee9838d16a5b94c2e54b4b7c5b7c1c60047c3ed08f33263f"
+    sha256 sequoia: "9e5374a785f027b2178f47717ae15efa6fc0b36e0fc9ab8abbab5a2e12d5f288"
   end
 
   head do
@@ -53,6 +53,8 @@ class Subversion < Formula
       url :url
     end
   end
+
+  deny_network_access!
 
   def install
     py3c_prefix = buildpath/"py3c"
