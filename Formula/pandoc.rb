@@ -1,15 +1,15 @@
 class Pandoc < Formula
   desc "Swiss-army knife of markup format conversion"
   homepage "https://pandoc.org/"
-  url "https://github.com/jgm/pandoc/archive/refs/tags/3.14.tar.gz"
-  sha256 "e4c4292642531b94793c2f5dea38f3b8d5424b2d048818a4d047f8b8320b999a"
+  url "https://github.com/jgm/pandoc/archive/refs/tags/3.15.tar.gz"
+  sha256 "c41e209961b9efa4323996253178e2f649920c780539de7f4625db49c31cbb50"
   license "GPL-2.0-or-later"
-  compatibility_version 10
+  compatibility_version 11
   head "https://github.com/jgm/pandoc.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/pandoc-3.14"
-    sha256 cellar: :any, sequoia: "503ee49c2b5542a2a1720e82f75b5992d221b3b97ffd76392dec2741fca8e9d9"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/pandoc-3.15"
+    sha256 cellar: :any, sequoia: "78df7b3679909680dcbb0f656bca62a4f50fe689049d326ff01104c87ee5bf18"
   end
 
   depends_on "metril/intel-bottles/cabal-install" => :build
@@ -26,8 +26,10 @@ class Pandoc < Formula
   deny_network_access!
 
   def fetch
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    system "cabal", "v2-configure", "--allow-newer=base,containers,template-haskell", "--constraint=pandoc +http"
+    # Disable bundled zlib
+    inreplace "cabal.project", "flags: +bundled-c-zlib", "flags: -bundled-c-zlib"
+
+    system "cabal", "v2-configure", "--constraint=pandoc +http"
     system "cabal", "v2-update"
     system "cabal", "v2-install", "--only-download", *std_cabal_v2_args, "pandoc-cli"
   end
