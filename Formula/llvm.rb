@@ -2,13 +2,12 @@ class Llvm < Formula
   desc "Next-gen compiler infrastructure"
   homepage "https://llvm.org/"
   license "Apache-2.0" => { with: "LLVM-exception" }
-  revision 1
   compatibility_version 2
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   stable do
-    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz"
-    sha256 "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
+    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+    sha256 "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
 
     # Fix triple config loading for clang-cl
     patch do
@@ -24,8 +23,8 @@ class Llvm < Formula
   end
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/llvm-23.1.7_1"
-    sha256 cellar: :any, sequoia: "a2cf8c28c9540c9ae28e7d2f3046950e1e13dcf88aa128ec95d4f8f2709149ec"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/llvm-23.1.8"
+    sha256 cellar: :any, sequoia: "c19f27728150c315b64cb13785b2f39b34876687d15c856aa638e170127d5d89"
   end
 
   keg_only :provided_by_macos
