@@ -24,7 +24,7 @@ class Llvm < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/llvm-23.1.8"
-    sha256 cellar: :any, sequoia: "c19f27728150c315b64cb13785b2f39b34876687d15c856aa638e170127d5d89"
+    sha256 cellar: :any, sequoia: "4752e005ebadb08af1c37560ea4b5990a8519cd4e2cd678256c244c5ec48bf48"
   end
 
   keg_only :provided_by_macos
@@ -486,20 +486,22 @@ class Llvm < Formula
     on_macos do
       s += <<~EOS
 
-        Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
-        If you don't want to install the CLT, you can write appropriate configuration files pointing to your
-        SDK at ~/.config/clang.
+        To use `clang` or `clang++`, install the Command Line Tools at
+        `/Library/Developer/CommandLineTools` or specify your SDK path in
+        Clang's configuration files in ~/.config/clang.
 
-        To use the bundled libunwind please use the following LDFLAGS:
+        Use the versions of libunwind and libc++ provided by macOS unless
+        your project requires LLVM's bundled libraries.
+
+        For LLVM's libunwind alone, set:
           LDFLAGS="-L#{opt_lib}/unwind -lunwind"
 
-        To use the bundled libc++ please use the following LDFLAGS:
+        For LLVM's libc++ and libunwind, set:
           LDFLAGS="-L#{opt_lib}/c++ -L#{opt_lib}/unwind -lunwind"
-        Features newer than system libc++ will require the following define to enable
-        (support for this may be removed in a future major LLVM release):
-          CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
 
-        NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+        To use features newer than the system libc++, also set:
+          CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
+        A future major LLVM release may drop support for this flag.
       EOS
     end
 
