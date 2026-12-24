@@ -85,7 +85,7 @@ class Rust < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/rust-1.100.1"
-    sha256 cellar: :any, sequoia: "0ff2dcd97de429d038b6b4c0824e9c63e5bde2a067eec9068235e33c4cbd8a5b"
+    sha256 cellar: :any, sequoia: "7fb53afeb12e07a0a71fdbdd0274334ada1ea159e6fa6cd2478090fbaf41b4df"
   end
 
   depends_on "metril/intel-bottles/libgit2"
@@ -104,6 +104,38 @@ class Rust < Formula
   link_overwrite "etc/bash_completion.d/cargo"
   # These used to belong in `rustfmt`.
   link_overwrite "bin/cargo-fmt", "bin/git-rustfmt", "bin/rustfmt", "bin/rustfmt-*"
+
+  deny_network_access!
+
+  def fetch
+    return unless build.head?
+
+    system "./x.py", "vendor"
+
+    # These follow the instructions output by `x.py vendor` to use the vendored packages
+    # https://github.com/rust-lang/rust/blob/1.100.1/src/bootstrap/src/core/build_steps/vendor.rs#L83-L87
+    (buildpath/".cargo").mkpath
+    (buildpath/".cargo/config.toml").write <<~TOML
+      [source.crates-io]
+      replace-with = "vendored-sources"
+
+      [source."git+https://github.com/rust-lang/team"]
+      git = "https://github.com/rust-lang/team"
+      replace-with = "vendored-sources"
+
+      [source.vendored-sources]
+      directory = "vendor"
+    TOML
+
+    (buildpath/"library/.cargo").mkpath
+    (buildpath/"library/.cargo/config.toml").write <<~TOML
+      [source.crates-io]
+      replace-with = "vendored-sources"
+
+      [source.vendored-sources]
+      directory = "vendor"
+    TOML
+  end
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
