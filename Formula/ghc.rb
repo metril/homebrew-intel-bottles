@@ -1,11 +1,30 @@
 class Ghc < Formula
   desc "Glorious Glasgow Haskell Compilation System"
   homepage "https://haskell.org/ghc/"
-  url "https://downloads.haskell.org/~ghc/9.14.1/ghc-9.14.1-src.tar.xz"
-  sha256 "2a83779c9af86554a3289f2787a38d6aa83d00d136aa9f920361dd693c101e77"
   license "BSD-3-Clause"
   compatibility_version 1
-  head "https://gitlab.haskell.org/ghc/ghc.git", branch: "master"
+
+  stable do
+    url "https://downloads.haskell.org/~ghc/9.14.1/ghc-9.14.1-src.tar.xz"
+    sha256 "2a83779c9af86554a3289f2787a38d6aa83d00d136aa9f920361dd693c101e77"
+
+    on_linux do
+      on_arm do
+        # TODO: try removing in 9.14.2+, https://gitlab.haskell.org/ghc/ghc/-/work_items/26994
+        depends_on "binutils" => :build
+      end
+    end
+
+    resource "hadrian-bootstrap-sources" do
+      url "https://downloads.haskell.org/~ghc/9.14.1/hadrian-bootstrap-sources/hadrian-bootstrap-sources-9.12.2.tar.gz", using: :nounzip
+      version "9.14.1"
+      sha256 "dc17594bdbad3d1a2d9e88e0d8c9c07bbac2437ca879d7da6d76fd1529275f87"
+
+      livecheck do
+        formula :parent
+      end
+    end
+  end
 
   livecheck do
     url "https://www.haskell.org/ghc/"
@@ -17,7 +36,34 @@ class Ghc < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/ghc-9.14.1"
-    sha256 cellar: :any, sequoia: "a10dd46a5e03de4592bc0588d747fe61c21b7a2038a2e70043e00f9adabe9673"
+    sha256 cellar: :any, sequoia: "c9374bb2bcbf5c5e21a73be7c3859865b20c369a95b1fbac20739aee0293f4b9"
+  end
+
+  head do
+    url "https://gitlab.haskell.org/ghc/ghc.git", branch: "master"
+
+    resource "cabal-install" do
+      on_macos do
+        on_arm do
+          url "https://downloads.haskell.org/~cabal/cabal-install-3.16.1.0/cabal-install-3.16.1.0-aarch64-darwin.tar.xz"
+          sha256 "e02f4561fbce72b198a3c6c81b9f211f9c7cbf40c073f8f2ee59f835dd1dd502"
+        end
+        on_intel do
+          url "https://downloads.haskell.org/~cabal/cabal-install-3.16.1.0/cabal-install-3.16.1.0-x86_64-darwin.tar.xz"
+          sha256 "e09fec9aa6379d79a749d337446fa72f03f880a577d149c7b039592860bea095"
+        end
+      end
+      on_linux do
+        on_arm do
+          url "https://downloads.haskell.org/~cabal/cabal-install-3.16.1.0/cabal-install-3.16.1.0-aarch64-linux-deb10.tar.xz"
+          sha256 "88363ac9f40849adf050872c14c0891eafcba5482f73537c9f2892943d135aa7"
+        end
+        on_intel do
+          url "https://downloads.haskell.org/~cabal/cabal-install-3.16.1.0/cabal-install-3.16.1.0-x86_64-linux-ubuntu20_04.tar.xz"
+          sha256 "4396b9beb4e77e9a732aea35c3f12fa0993a64ea32d257add4b7b7d5b23c7894"
+        end
+      end
+    end
   end
 
   depends_on "metril/intel-bottles/autoconf" => :build
@@ -31,21 +77,13 @@ class Ghc < Formula
   uses_from_macos "libffi"
   uses_from_macos "ncurses"
 
-  on_linux do
-    on_arm do
-      # Work around build failure with Ubuntu 22.04 toolchain (gcc/ld):
-      #
-      # _build/stage1/compiler/build/GHC.p_dyn_o:(.text..LsO3B_info+0x198): relocation truncated to fit:
-      # R_AARCH64_JUMP26 against symbol `ghczm9zi12zi2zminplace_GHCziUtilsziPanic_showGhcException_info'
-      # defined in .text.ghczm9zi12zi2zminplace_GHCziUtilsziPanic_showGhcException_info section in
-      # _build/stage1/compiler/build/GHC/Utils/Panic.p_dyn_o
-      depends_on "binutils" => :build
-    end
-  end
-
   # A binary of ghc is needed to bootstrap ghc
-  # NOTE: GHC 9.12.3 fails https://gitlab.haskell.org/ghc/ghc/-/issues/26715
   resource "binary" do
+    livecheck do
+      url "https://downloads.haskell.org/~ghc/#{LATEST_VERSION}/hadrian-bootstrap-sources/"
+      regex(/href=.*?hadrian-bootstrap-sources[._-]v?(\d+(?:\.\d+)+)\.t/i)
+    end
+
     on_macos do
       on_arm do
         url "https://downloads.haskell.org/~ghc/9.12.2/ghc-9.12.2-aarch64-apple-darwin.tar.xz"
@@ -68,26 +106,25 @@ class Ghc < Formula
     end
   end
 
-  resource "cabal-install" do
-    on_macos do
-      on_arm do
-        url "https://downloads.haskell.org/~cabal/cabal-install-3.16.1.0/cabal-install-3.16.1.0-aarch64-darwin.tar.xz"
-        sha256 "e02f4561fbce72b198a3c6c81b9f211f9c7cbf40c073f8f2ee59f835dd1dd502"
-      end
-      on_intel do
-        url "https://downloads.haskell.org/~cabal/cabal-install-3.16.1.0/cabal-install-3.16.1.0-x86_64-darwin.tar.xz"
-        sha256 "e09fec9aa6379d79a749d337446fa72f03f880a577d149c7b039592860bea095"
-      end
+  deny_network_access!
+
+  def fetch
+    return unless build.head?
+
+    binary = buildpath/"binary"
+    resource("cabal-install").stage { (binary/"bin").install "cabal" }
+    resource("binary").stage do
+      system "./configure", "--prefix=#{binary}",
+                            "--with-gmp-includes=#{formula_opt_include("gmp")}",
+                            "--with-gmp-libraries=#{formula_opt_lib("gmp")}"
+      ENV.deparallelize { system "make", "install" }
     end
-    on_linux do
-      on_arm do
-        url "https://downloads.haskell.org/~cabal/cabal-install-3.16.1.0/cabal-install-3.16.1.0-aarch64-linux-deb10.tar.xz"
-        sha256 "88363ac9f40849adf050872c14c0891eafcba5482f73537c9f2892943d135aa7"
-      end
-      on_intel do
-        url "https://downloads.haskell.org/~cabal/cabal-install-3.16.1.0/cabal-install-3.16.1.0-x86_64-linux-ubuntu20_04.tar.xz"
-        sha256 "4396b9beb4e77e9a732aea35c3f12fa0993a64ea32d257add4b7b7d5b23c7894"
-      end
+
+    cd "hadrian" do
+      ENV.prepend_path "PATH", binary/"bin"
+      system "cabal", "v2-update"
+      system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+      system "cabal", "v2-install", "alex", "happy", "--only-download", *std_cabal_v2_args
     end
   end
 
@@ -105,21 +142,25 @@ class Ghc < Formula
     ENV["PYTHON"] = python3
 
     binary = buildpath/"binary"
+    ENV.prepend_path "PATH", binary/"bin"
     args = %W[
       --with-gmp-includes=#{formula_opt_include("gmp")}
       --with-gmp-libraries=#{formula_opt_lib("gmp")}
     ]
-    resource("binary").stage do
-      system "./configure", "--prefix=#{binary}", *args
-      ENV.deparallelize { system "make", "install" }
-    end
-
-    ENV.prepend_path "PATH", binary/"bin"
-    resource("cabal-install").stage { (binary/"bin").install "cabal" }
-    system "cabal", "v2-update"
-    if build.head?
-      system "cabal", "v2-install", "alex", "happy", *std_cabal_v2_args(installdir: binary/"bin")
+    hadrian = if build.head?
+      cd "hadrian" do
+        # Run inside Hadrian directory to use the same fixed index-state as upstream CI
+        system "cabal", "v2-install", "alex", "happy", *std_cabal_v2_args(installdir: binary/"bin")
+      end
       system "./boot"
+      "hadrian/build"
+    else
+      resource("binary").stage do
+        system "./configure", "--prefix=#{binary}", *args
+        ENV.deparallelize { system "make", "install" }
+      end
+      system "hadrian/bootstrap/bootstrap.py", "-s", resource("hadrian-bootstrap-sources").cached_download
+      "_build/bin/hadrian"
     end
 
     if OS.mac?
@@ -143,7 +184,7 @@ class Ghc < Formula
     hadrian_args << "*.*.ghc.*.opts += -fPIC -fexternal-dynamic-refs" if OS.linux? && !Hardware::CPU.arm?
 
     # Let hadrian handle its own parallelization
-    ENV.deparallelize { system "hadrian/build", "install", *hadrian_args }
+    ENV.deparallelize { system hadrian, "install", *hadrian_args }
 
     bash_completion.install "utils/completion/ghc.bash" => "ghc"
     ghc_libdir = if build.head?
