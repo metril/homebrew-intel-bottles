@@ -1,15 +1,15 @@
 class Fzf < Formula
   desc "Command-line fuzzy finder written in Go"
   homepage "https://junegunn.github.io/fzf/"
-  url "https://github.com/junegunn/fzf/archive/refs/tags/v0.76.0.tar.gz"
-  sha256 "9e2d0314b6c580c56a64c23cafa652a61df43ca6682b8dcdc8f03187f452a811"
+  url "https://github.com/junegunn/fzf/archive/refs/tags/v0.77.0.tar.gz"
+  sha256 "80f2bf5b5f26ce39958de421f7c757a4ec1b42c365de037349b0acc101449f12"
   license "MIT"
   compatibility_version 1
   head "https://github.com/junegunn/fzf.git", branch: "master"
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/fzf-0.76.0"
-    sha256 cellar: :any_skip_relocation, sequoia: "221c0ef6936eac49b0b2c3f830de4c2567602d47c5d328d5b6c41fa82d1a747f"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/fzf-0.77.0"
+    sha256 cellar: :any_skip_relocation, sequoia: "a0a693fa311495b432e5ed8249c8609a86890fbaebb3d2824bf9f7388d3a36d0"
   end
 
   depends_on "metril/intel-bottles/go" => :build
