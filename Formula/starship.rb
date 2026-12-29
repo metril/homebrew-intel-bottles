@@ -8,17 +8,12 @@ class Starship < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/starship-1.28.1"
-    sha256 cellar: :any_skip_relocation, sequoia: "192cb124bf3af821cbf99bbf6a6cabee565e719118d87d6493f646774a9c5b10"
+    sha256 cellar: :any_skip_relocation, sequoia: "5e80f8f906c70448a131fa4299ffd2cf90e894c728aa59030f2ac651dcddb4cc"
   end
 
   depends_on "metril/intel-bottles/cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "metril/intel-bottles/rust" => :build
-
-  on_linux do
-    depends_on "dbus"
-    depends_on "zlib-ng-compat"
-  end
 
   deny_network_access!
 

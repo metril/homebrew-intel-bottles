@@ -2,23 +2,16 @@ class Ghc < Formula
   desc "Glorious Glasgow Haskell Compilation System"
   homepage "https://haskell.org/ghc/"
   license "BSD-3-Clause"
-  compatibility_version 1
+  compatibility_version 2
 
   stable do
-    url "https://downloads.haskell.org/~ghc/9.14.1/ghc-9.14.1-src.tar.xz"
-    sha256 "2a83779c9af86554a3289f2787a38d6aa83d00d136aa9f920361dd693c101e77"
-
-    on_linux do
-      on_arm do
-        # TODO: try removing in 9.14.2+, https://gitlab.haskell.org/ghc/ghc/-/work_items/26994
-        depends_on "binutils" => :build
-      end
-    end
+    url "https://downloads.haskell.org/~ghc/9.14.2/ghc-9.14.2-src.tar.xz"
+    sha256 "1cefc8d44479043590e2a1d6d7693f71ba6a77fa99df0e0530717a0fe370c7b4"
 
     resource "hadrian-bootstrap-sources" do
-      url "https://downloads.haskell.org/~ghc/9.14.1/hadrian-bootstrap-sources/hadrian-bootstrap-sources-9.12.2.tar.gz", using: :nounzip
-      version "9.14.1"
-      sha256 "dc17594bdbad3d1a2d9e88e0d8c9c07bbac2437ca879d7da6d76fd1529275f87"
+      url "https://downloads.haskell.org/~ghc/9.14.2/hadrian-bootstrap-sources/hadrian-bootstrap-sources-9.12.2.tar.gz", using: :nounzip
+      version "9.14.2"
+      sha256 "321ee70ec6b3af7b53abb027ce9781e00b9827f55f13305fdc3bbbfe74456d77"
 
       livecheck do
         formula :parent
@@ -35,8 +28,8 @@ class Ghc < Formula
   end
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/ghc-9.14.1"
-    sha256 cellar: :any, sequoia: "c9374bb2bcbf5c5e21a73be7c3859865b20c369a95b1fbac20739aee0293f4b9"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/ghc-9.14.2"
+    sha256 cellar: :any, sequoia: "051788cf57061ebc138075e990bf00e6b31a402542d95562a5e258eaed9e685d"
   end
 
   head do
