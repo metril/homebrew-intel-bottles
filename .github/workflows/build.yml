@@ -10,7 +10,8 @@ on:
 
 permissions:
   contents: write
-  actions: write   # lets finalize dispatch the next round
+  actions: write   # lets finalize and retry dispatch another round
+  checks: read     # lets retry read job annotations
 
 concurrency:
   group: build-bottles
@@ -84,3 +85,11 @@ jobs:
         if: needs.plan.outputs.remaining != '0'
         run: |
           if ls jsons/*.json >/dev/null 2>&1; then gh workflow run build.yml --repo "$GITHUB_REPOSITORY"; fi
+
+  retry:   # GitHub drops jobs that get no Intel runner within 15 minutes
+    needs: [plan, build, finalize]
+    if: always() && (needs.plan.result != 'success' || contains(fromJSON('["failure", "cancelled"]'), needs.build.result) || contains(fromJSON('["failure", "cancelled"]'), needs.finalize.result))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/retry.sh "$GITHUB_RUN_ID"
