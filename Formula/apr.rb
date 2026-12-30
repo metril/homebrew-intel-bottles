@@ -9,15 +9,13 @@ class Apr < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/apr-1.7.6"
-    sha256 cellar: :any, sequoia: "887590cbb978cbd3563929540e9f97991a87555e512664f14fe4b457a5910094"
+    sha256 cellar: :any, sequoia: "e7195b5da54f37d0e6e1476c0124d93ea5b8ee6080103c1e8d6e310a1acf77c6"
   end
 
   keg_only :provided_by_macos, "Apple's CLT provides apr"
 
-  uses_from_macos "libxcrypt"
-
   on_linux do
-    depends_on "util-linux"
+    depends_on "libuuid"
   end
 
   deny_network_access!

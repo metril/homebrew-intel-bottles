@@ -1,10 +1,10 @@
 class Libgit2 < Formula
   desc "C library of Git core methods that is re-entrant and linkable"
   homepage "https://libgit2.org/"
-  url "https://github.com/libgit2/libgit2/archive/refs/tags/v1.9.8.tar.gz"
-  sha256 "392a850a06ae1810364c0bbdf0c7c25c969a0b9191455a44c256b8c65d4fa4ff"
+  url "https://github.com/libgit2/libgit2/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "8abf4c52a1494031a50ba2e9627027dee21a0c8b146b83b4c913eec21d9782f5"
   license "GPL-2.0-only" => { with: "GCC-exception-2.0" }
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/libgit2/libgit2.git", branch: "main"
 
   livecheck do
@@ -13,8 +13,8 @@ class Libgit2 < Formula
   end
 
   bottle do
-    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/libgit2-1.9.8"
-    sha256 cellar: :any, sequoia: "068c1bc930d5e1089edb0d426d13e7d0dfe731eaa0742732464a2b5cda3b56f2"
+    root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/libgit2-2.0.0"
+    sha256 cellar: :any, sequoia: "3f01159b2b36b7a990a5c12fc6a97678f1aab08e92573b4348e0ed9e41e9f67a"
   end
 
   depends_on "metril/intel-bottles/cmake" => :build
@@ -32,7 +32,7 @@ class Libgit2 < Formula
 
   def install
     # Remove bundled libraries
-    rm_r(Dir["deps/*"] - ["deps/ntlmclient", "deps/xdiff"])
+    rm_r(Dir["deps/*"] - ["deps/ntlmclient", "deps/reftable", "deps/xdiff"])
 
     args = %w[
       -DBUILD_EXAMPLES=OFF
@@ -42,8 +42,11 @@ class Libgit2 < Formula
       -DUSE_HTTP_PARSER=llhttp
       -DUSE_SSH=ON
     ]
-    # TODO: Switch to USE_REGEX in 1.10
-    args << "-DREGEX_BACKEND=pcre2" if OS.linux?
+    if OS.linux?
+      args << "-DUSE_REGEX=pcre2"
+      # Avoid opportunistic linkage with `krb5`
+      args << "-DUSE_AUTH_NEGOTIATE=OFF"
+    end
 
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", *args, *std_cmake_args
     system "cmake", "--build", "build"
@@ -66,10 +69,9 @@ class Libgit2 < Formula
         return 0;
       }
     C
-    libssh2 = Formula["libssh2"]
     flags = %W[
       -I#{include}
-      -I#{libssh2.opt_include}
+      -I#{formula_opt_include("libssh2")}
       -L#{lib}
       -lgit2
     ]
