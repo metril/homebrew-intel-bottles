@@ -2,8 +2,11 @@
 # python-requests is omitted: it was removed from homebrew-core in Sept 2024.
 # pkgconf is omitted: Homebrew rebuilds it from homebrew/core when its macOS version differs (see CORE_ONLY in scripts/tap.py).
 # vault is omitted: it comes from hashicorp/tap (prebuilt binaries), not homebrew-core.
+abseil
+atuin
 chezmoi
 cloudflared
+cmake
 eza
 fzf
 git
@@ -11,11 +14,17 @@ go
 iperf3
 ipmitool
 jq
+libgit2@1.9
+llvm
+ninja
+protobuf
 python@3.15
 rclone
 restic
+rust
 smartmontools
 starship
 subversion
 switchaudio-osx
+z3
 zoxide
