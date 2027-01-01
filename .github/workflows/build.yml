@@ -29,10 +29,10 @@ jobs:
       ready_count: ${{ steps.plan.outputs.ready_count }}
       remaining: ${{ steps.plan.outputs.remaining }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: plan
         run: python3 scripts/plan.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: cand
           path: cand/
@@ -48,18 +48,18 @@ jobs:
       max-parallel: 5
       matrix: ${{ fromJSON(needs.plan.outputs.ready) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: cand
           path: cand
       - run: python3 scripts/build.py '${{ matrix.name }}'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bottle-${{ matrix.safe }}
           path: out/*.json
       - if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: logs-${{ matrix.safe }}
           path: ~/Library/Logs/Homebrew/
@@ -69,12 +69,12 @@ jobs:
     if: always() && needs.plan.outputs.ready_count != '0' && needs.plan.outputs.ready_count != ''
     runs-on: macos-15-intel
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: cand
           path: cand
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         continue-on-error: true   # none when every build failed
         with:
           pattern: bottle-*
@@ -91,5 +91,5 @@ jobs:
     if: always() && (needs.plan.result != 'success' || contains(fromJSON('["failure", "cancelled"]'), needs.build.result) || contains(fromJSON('["failure", "cancelled"]'), needs.finalize.result))
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: scripts/retry.sh "$GITHUB_RUN_ID"
