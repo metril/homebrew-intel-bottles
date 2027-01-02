@@ -23,11 +23,11 @@ class Go < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/go-1.27.5"
-    sha256 cellar: :any_skip_relocation, sequoia: "6e20fa5773fc51888c50bb93f1ce9dea3ad41898c8d1eea65246acf65fa46f2f"
+    sha256 cellar: :any_skip_relocation, sequoia: "ac6fbc2428f0c29e540fc6de3f1080d97fbd9921abb833821cc6607014c6cccf"
   end
 
   on_macos do
-    depends_on macos: :monterey
+    depends_on macos: :ventura
   end
 
   # Don't update this unless this version cannot bootstrap the new version.

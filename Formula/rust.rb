@@ -13,6 +13,11 @@ class Rust < Formula
     # From https://github.com/rust-lang/rust/blob/#{version}/src/stage0
     # HEAD does not use these as it needs a nightly rust
     resource "rustc-bootstrap" do
+      livecheck do
+        url "https://raw.githubusercontent.com/rust-lang/rust/refs/tags/#{LATEST_VERSION}/src/stage0"
+        regex(/^compiler_version=v?(\d+(?:\.\d+)+)$/i)
+      end
+
       on_macos do
         on_arm do
           url "https://static.rust-lang.org/dist/2026-11-12/rustc-1.100.0-aarch64-apple-darwin.tar.xz", using: :nounzip
@@ -37,6 +42,11 @@ class Rust < Formula
 
     # From https://github.com/rust-lang/rust/blob/#{version}/src/stage0
     resource "cargo-bootstrap" do
+      livecheck do
+        url "https://raw.githubusercontent.com/rust-lang/rust/refs/tags/#{LATEST_VERSION}/src/stage0"
+        regex(/^compiler_version=v?(\d+(?:\.\d+)+)$/i)
+      end
+
       on_macos do
         on_arm do
           url "https://static.rust-lang.org/dist/2026-11-12/cargo-1.100.0-aarch64-apple-darwin.tar.xz", using: :nounzip
@@ -61,6 +71,11 @@ class Rust < Formula
 
     # From https://github.com/rust-lang/rust/blob/#{version}/src/stage0
     resource "rust-std-bootstrap" do
+      livecheck do
+        url "https://raw.githubusercontent.com/rust-lang/rust/refs/tags/#{LATEST_VERSION}/src/stage0"
+        regex(/^compiler_version=v?(\d+(?:\.\d+)+)$/i)
+      end
+
       on_macos do
         on_arm do
           url "https://static.rust-lang.org/dist/2026-11-12/rust-std-1.100.0-aarch64-apple-darwin.tar.xz", using: :nounzip
@@ -86,7 +101,7 @@ class Rust < Formula
 
   bottle do
     root_url "https://github.com/metril/homebrew-intel-bottles/releases/download/rust-1.101.0_1"
-    sha256 cellar: :any, sequoia: "93c8e8acf8fbb4a204e016e62b361b4c35adef149c5c22310f7ebb5a9f5d06b3"
+    sha256 cellar: :any, sequoia: "f315f430c0387ee347cb1358961b61105f075cb16121cbcac3c24b0d3e52596e"
   end
 
   depends_on "metril/intel-bottles/libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/rust-lang/rust/issues/167894
