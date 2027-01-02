@@ -4,10 +4,12 @@
 # vault is omitted: it comes from hashicorp/tap (prebuilt binaries), not homebrew-core.
 abseil
 atuin
+bat
 chezmoi
 cloudflared
 cmake
 eza
+fd
 fzf
 git
 go
